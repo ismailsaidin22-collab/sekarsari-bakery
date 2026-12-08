@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sekarsari Bakery</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--br:#3b200f;--br2:#5a3219;--y:#ffc93c;--w:#fffaf0;--b:#2fa8ff;--p:#ff6b8b;--g:#4cd68a;--o:#ff9a3c;--pu:#9b6bff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;font-family:Nunito,system-ui,sans-serif}
+html{height:100%}
+body{min-height:100%;color:var(--w);background:radial-gradient(circle at 15% 0,#7a4623 0,transparent 45%),radial-gradient(circle at 100% 100%,#6b3a1c 0,transparent 40%),var(--br)}
+#load{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 20% 15%,#8a4f26,transparent 45%),radial-gradient(circle at 85% 85%,#ffc93c33,transparent 40%),var(--br);transition:opacity .6s}
+#load.off{opacity:0;pointer-events:none}
+.confetti i{position:absolute;width:14px;height:14px;border-radius:4px;opacity:.7;animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-24px) rotate(90deg)}}
+.ring{position:relative;width:min(70vw,300px);aspect-ratio:1;display:grid;place-items:center}
+.ring:before{content:"";position:absolute;inset:0;border-radius:50%;border:8px solid #ffffff1a}
+.ring .arc{position:absolute;inset:0;border-radius:50%;border:8px solid transparent;border-top-color:var(--b);border-right-color:var(--b);filter:drop-shadow(0 0 8px var(--b));animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.ring b{font-weight:900;font-size:clamp(20px,6vw,28px);text-align:center;line-height:1.15;letter-spacing:1px;color:var(--y)}
+.ring b span{display:block;color:var(--w)}
+#pct{margin-top:22px;font-size:34px;font-weight:900;color:var(--w)}
+#pct small{font-size:18px;color:var(--y)}
+header{padding:18px 16px 8px;text-align:center}
+header h1{font-weight:900;font-size:24px;color:var(--y);letter-spacing:1px}
+header p{font-size:13px;opacity:.8}
+.wrap{max-width:560px;margin:0 auto;padding:8px 12px 30px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.tile{border:0;border-radius:18px;padding:12px 2px 10px;color:#fff;font-weight:800;font-size:11.5px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;box-shadow:0 5px 0 #0004;line-height:1.1;text-align:center}
+.tile:active{transform:translateY(3px);box-shadow:0 2px 0 #0004}
+.tile .ic{font-size:30px}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.card{background:var(--w);color:var(--br);border-radius:16px;padding:12px 14px;margin-top:12px}
+.sum .card{margin:0}
+.card h3{font-size:15px;font-weight:900;margin-bottom:8px}
+.k{font-size:11px;opacity:.7;font-weight:700}.v{font-size:18px;font-weight:900}
+.top{display:flex;align-items:center;gap:10px;margin:6px 0}
+.top button{border:0;background:var(--y);color:var(--br);font-weight:900;border-radius:12px;padding:8px 12px;cursor:pointer}
+.top h2{font-size:18px;font-weight:900;color:var(--y)}
+label{display:block;font-size:12px;font-weight:800;margin:8px 0 3px}
+input,select{width:100%;padding:10px;border-radius:10px;border:2px solid #e6d3b8;font-size:15px;font-weight:600;color:var(--br);background:#fff}
+.btn{width:100%;margin-top:12px;border:0;border-radius:12px;padding:12px;font-weight:900;font-size:15px;background:var(--br);color:var(--y);cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:6px 4px;border-bottom:1px solid #e8dcc8;text-align:left}th{font-size:11px;opacity:.7}
+td.r,th.r{text-align:right}
+.low{color:#d63a3a;font-weight:900}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--y);color:var(--br);font-weight:900;padding:10px 16px;border-radius:20px;opacity:0;transition:.3s;z-index:20;max-width:90%;text-align:center}
+#toast.on{opacity:1}
+.bars{display:flex;gap:6px;height:120px;align-items:flex-end}.bars div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:10px;font-weight:800}.bars i{width:100%;background:var(--o);border-radius:6px 6px 0 0;min-height:2px}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.pc{border:0;border-radius:14px;background:var(--w);color:var(--br);padding:10px;display:flex;flex-direction:column;gap:2px;align-items:center;cursor:pointer;font-weight:800}.pc:disabled{opacity:.4}.pc span{font-size:30px}.pc small{font-size:11px;opacity:.7}
+.ci{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #e8dcc8;font-size:13px}.q{border:0;background:var(--y);color:var(--br);border-radius:8px;min-width:28px;padding:4px 8px;font-weight:900;cursor:pointer}
+.tabs{display:flex;gap:8px;margin-bottom:4px}.tabs button{flex:1;border:0;border-radius:12px;padding:10px;font-weight:900;background:#ffffff22;color:var(--w);cursor:pointer}.tabs .on{background:var(--y);color:var(--br)}
+hr{border:0;border-top:1px dashed #cdb89a;margin:8px 0}small{opacity:.7}
+.warn{background:#ffc107;color:#3b200f;border-radius:12px;padding:10px 14px;margin-top:12px;font-size:13px}.tabs button{font-size:11.5px;padding:9px 2px}</style></head><body>
+<div id="load">
+<div class="confetti"><i style="left:8%;top:12%;background:var(--y)"></i><i style="left:84%;top:18%;background:var(--p);animation-delay:1s"></i><i style="left:15%;top:80%;background:var(--g);animation-delay:2s"></i><i style="left:80%;top:72%;background:var(--b);animation-delay:3s"></i><i style="left:50%;top:6%;background:var(--o);animation-delay:1.5s"></i><i style="left:42%;top:90%;background:var(--pu);animation-delay:.5s"></i></div>
+<div class="ring"><div class="arc"></div><b>SEKARSARI<span>BAKERY</span></b></div>
+<div id="pct">0<small>%</small></div></div>
+<div id="app" style="display:none"><header><h1>🥖 SEKARSARI BAKERY</h1><p>Produksi dan Penjualan Roti</p></header><div class="wrap" id="view"></div></div>
+<div id="toast"></div>
+<script>
+// ===== Loading 7 detik =====
+(function(){var t0=performance.now(),el=document.getElementById('pct');
+function s(n){var p=Math.min(100,Math.floor((n-t0)/70));el.innerHTML=p+'<small>%</small>';
+if(p<100)requestAnimationFrame(s);else setTimeout(function(){document.getElementById('load').classList.add('off');document.getElementById('app').style.display='block';home()},350)}
+requestAnimationFrame(s)})();
+
+// ===== Data =====
+const TD=()=>new Date().toISOString().slice(0,10);
+const DAY=n=>new Date(Date.now()-n*864e5).toISOString().slice(0,10);
+function seed(){const j=[];[[6,84000],[5,126000],[4,98000],[3,152000],[2,110000],[1,175000]].forEach(a=>j.push({d:DAY(a[0]),it:[{id:'tw',n:'Roti Tawar',q:a[1]/14000|0,h:7000},{id:'ik',n:'Roti Isi Kelapa',q:a[1]/16000|0,h:4000}],sub:a[1],ds:0,tot:a[1],c:a[1]*.55,b:'Tunai',p:''}));
+return{bahan:[
+{id:'tp',n:'Tepung Terigu Protein Tinggi',u:'kg',h:13500,s:30,min:10},{id:'tg',n:'Tepung Gandum Utuh',u:'kg',h:22000,s:12,min:5},
+{id:'gl',n:'Gula Pasir',u:'kg',h:17000,s:15,min:5},{id:'rg',n:'Ragi Instan',u:'pak',h:45000,s:6,min:2},
+{id:'mg',n:'Margarin / Mentega',u:'kg',h:28000,s:8,min:3},{id:'tl',n:'Telur Ayam',u:'kg',h:28000,s:10,min:4},
+{id:'sb',n:'Susu Bubuk',u:'kg',h:65000,s:3,min:1},{id:'gr',n:'Garam',u:'kg',h:9000,s:3,min:1},
+{id:'kl',n:'Kelapa Parut',u:'kg',h:20000,s:6,min:2},{id:'sn',n:'Santan',u:'liter',h:22000,s:6,min:2},
+{id:'pd',n:'Pasta Pandan',u:'botol',h:18000,s:4,min:1},{id:'kp',n:'Plastik Kemasan',u:'pcs',h:300,s:200,min:60}],
+roti:[
+{id:'tw',n:'Roti Tawar',e:'🍞',j:7000,s:20,min:5,r:{tp:.28,gl:.02,rg:.003,mg:.02,sb:.01,gr:.004,kp:1}},
+{id:'gd',n:'Roti Gandum',e:'🌾',j:12000,s:12,min:5,r:{tg:.2,tp:.08,gl:.02,rg:.003,mg:.025,gr:.004,kp:1}},
+{id:'ik',n:'Roti Isi Kelapa',e:'🥥',j:4000,s:30,min:8,r:{tp:.07,gl:.015,rg:.001,mg:.01,kl:.03,kp:1}},
+{id:'is',n:'Roti Isi Sarikaya',e:'🥚',j:4000,s:30,min:8,r:{tp:.07,gl:.015,rg:.001,mg:.01,tl:.03,sn:.015,kp:1}},
+{id:'sp',n:'Roti Sarikaya Pandan',e:'🌿',j:4500,s:15,min:8,r:{tp:.07,gl:.015,rg:.001,mg:.01,tl:.03,sn:.015,pd:.002,kp:1}}],
+sup:[{id:'s1',n:'Toko Grosir Maju',hp:'0812-0000-0001'},{id:'s2',n:'Agen Telur Pak Budi',hp:'0812-0000-0002'}],
+plg:[{id:'c1',n:'Bu Rina',hp:'0813-0000-0001',poin:0,tot:0}],
+promo:[{n:'Diskon Akhir Pekan',t:'%',v:10,min:50000,on:1}],po:[],keu:[],jual:j,prod:[],adj:[]}}
+let D;try{D=JSON.parse(localStorage.getItem('sekarsari3'))}catch(x){}
+if(!D)D=seed();
+{const KB={tp:'Tepung',tg:'Tepung',rg:'Bahan Pengembang',kp:'Kemasan'},KR={tw:'Roti Tawar',gd:'Roti Gandum'};
+D.bahan.forEach(b=>{if(!b.k)b.k=KB[b.id]||'Bahan Rasa'});D.roti.forEach(r=>{if(!r.k)r.k=KR[r.id]||'Roti Isi'});
+if(!D.kat)D.kat=[['Roti Tawar','Produk'],['Roti Gandum','Produk'],['Roti Isi','Produk'],['Tepung','Bahan Baku'],['Bahan Pengembang','Bahan Baku'],['Bahan Rasa','Bahan Baku'],['Kemasan','Bahan Baku']].map(a=>({n:a[0],t:a[1],d:''}));
+if(!D.set)D.set={nama:'Sekarsari Bakery',tag:'Roti Segar Setiap Hari',alamat:'',hp:'',owner:'',lp:10000,foot:'Terima kasih telah berbelanja!\nKunjungi kami kembali :)',tax:0,rate:11}}
+const save=()=>{try{localStorage.setItem('sekarsari3',JSON.stringify(D))}catch(x){}};
+const rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
+const $=i=>document.getElementById(i),V=$('view');
+const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>'x'+Date.now()+Math.random().toString(36).slice(2,5);
+function toast(m){const t=$('toast');t.textContent=m;t.className='on';setTimeout(()=>t.className='',2200)}
+const bh=i=>D.bahan.find(x=>x.id==i),rt=i=>D.roti.find(x=>x.id==i);
+const hpp=r=>Object.keys(r.r).reduce((s,k)=>s+(bh(k)?bh(k).h*r.r[k]:0),0);
+const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+const head=t=>`<div class="top"><button onclick="home()">←</button><h2>${t}</h2></div>`;
+const opt=(a,f)=>a.map(x=>`<option value="${x.id}">${e(f(x))}</option>`).join('');
+const tb=(h,rows)=>`<table><tr>${h.map((x,i)=>`<th class="${i?'r':''}">${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i?'r':''}">${c}</td>`).join('')}</tr>`).join('')||'<tr><td>Belum ada data</td></tr>'}</table>`;
+const fld=(l,i,t,v,p)=>`<label>${l}</label><input id="${i}" type="${t||'text'}" value="${v==null?'':v}" placeholder="${p||''}">`;
+const MENU=[['dash','📈','Dashboard','--b'],['pos','🖥️','Kasir / POS','--g'],['riwayat','🧾','Riwayat Penjualan','--o'],['plg','👥','Pelanggan','--p'],
+['produk','🏷️','Produk','--o'],['kategori','🔖','Kategori','--pu'],['stok','📦','Stok Inventory','--b'],['prod','🏭','Work Order','--g'],
+['resep','📖','Resep / BOM','--p'],['po','🛒','Purchase Order','--o'],['sup','🚚','Supplier','--b'],['keu','💰','Keuangan','--g'],
+['promo','🎁','Promo','--pu'],['lapjual','📊','Lap. Penjualan','--p'],['lapstok','📋','Lap. Stok','--o'],['setting','⚙️','Pengaturan','--b']];
+const go=x=>window[x]();
+function home(){const t=TD(),jt=D.jual.filter(x=>x.d==t),low=D.bahan.filter(b=>b.s<=b.min).length+D.roti.filter(r=>r.s<=r.min).length;
+V.innerHTML=`<div class="sum"><div class="card"><div class="k">Penjualan hari ini</div><div class="v">${rp(sum(jt,x=>x.tot))}</div></div><div class="card"><div class="k">Stok menipis</div><div class="v ${low?'low':''}">${low} item</div></div></div><div class="grid">${MENU.map(m=>`<button class="tile" style="background:var(${m[3]})" onclick="go('${m[0]}')"><span class="ic">${m[1]}</span>${m[2]}</button>`).join('')}</div>`}
+
+// 1 Dashboard
+function dash(){const t=TD(),m=t.slice(0,7),f=a=>sum(a,x=>x.tot);
+const days=[6,5,4,3,2,1,0].map(i=>[DAY(i).slice(8),f(D.jual.filter(x=>x.d==DAY(i)))]),mx=Math.max(1,...days.map(x=>x[1]));
+const cnt={};D.jual.forEach(x=>x.it.forEach(i=>cnt[i.n]=(cnt[i.n]||0)+i.q));
+const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,5).map(a=>[a[0],a[1]+' pcs']);
+const low=[...D.bahan.filter(b=>b.s<=b.min).map(b=>[b.n,`<span class="low">${+b.s.toFixed(2)} ${b.u}</span>`]),...D.roti.filter(r=>r.s<=r.min).map(r=>[r.n,`<span class="low">${r.s} pcs</span>`])];
+V.innerHTML=head('Dashboard')+`<div class="sum"><div class="card"><div class="k">Penjualan hari ini</div><div class="v">${rp(f(D.jual.filter(x=>x.d==t)))}</div></div><div class="card"><div class="k">Omzet bulan ini</div><div class="v">${rp(f(D.jual.filter(x=>x.d.slice(0,7)==m)))}</div></div><div class="card"><div class="k">Total produk</div><div class="v">${D.roti.length}</div></div><div class="card"><div class="k">Stok menipis</div><div class="v">${low.length}</div></div></div>
+<div class="card"><h3>Penjualan 7 hari</h3><div class="bars">${days.map(d=>`<div><i style="height:${d[1]/mx*85}%"></i><span>${d[0]}</span></div>`).join('')}</div></div>
+<div class="card"><h3>Produk terlaris</h3>${tb(['Produk','Terjual'],top)}</div><div class="card"><h3>⚠️ Stok menipis</h3>${tb(['Item','Sisa'],low)}</div>`}
+
+// 2 POS
+let C=[],P={q:'',c:'',b:'Tunai'};
+function pos(){V.innerHTML=head('POS Kasir')+`<input id="sq" placeholder="🔍 Cari roti..." value="${e(P.q)}" oninput="P.q=this.value;pg()"><div class="pg" id="pg"></div><div class="card" id="cart"></div>`;pg();cr()}
+function pg(){$('pg').innerHTML=D.roti.filter(r=>r.n.toLowerCase().includes(P.q.toLowerCase())).map(r=>`<button class="pc" onclick="add('${r.id}')" ${r.s<1?'disabled':''}><span>${r.e}</span><b>${e(r.n)}</b><small>${rp(r.j)} · stok ${r.s}</small></button>`).join('')}
+function add(id){const r=rt(id),l=C.find(x=>x.id==id);if(l){if(l.q>=r.s)return toast('Stok terbatas');l.q++}else C.push({id,q:1});cr()}
+function qty(id,d){const l=C.find(x=>x.id==id),r=rt(id);l.q+=d;if(l.q>r.s){l.q=r.s;toast('Stok terbatas')}if(l.q<1)C=C.filter(x=>x!=l);cr()}
+function calc(){const sub=sum(C,l=>l.q*rt(l.id).j);let ds=0,pn='';D.promo.filter(p=>p.on&&sub>=p.min).forEach(p=>{const v=p.t=='%'?sub*p.v/100:p.v;if(v>ds){ds=v;pn=p.n}});ds=Math.min(ds,sub);return{sub,ds,pn,tot:sub-ds}}
+function cr(){const k=calc();$('cart').innerHTML='<h3>🧺 Keranjang</h3>'+(C.map(l=>{const r=rt(l.id);return `<div class="ci"><span>${r.e} ${e(r.n)}<br><small>${rp(r.j)}</small></span><span><button class="q" onclick="qty('${l.id}',-1)">−</button> ${l.q} <button class="q" onclick="qty('${l.id}',1)">+</button></span><b>${rp(l.q*r.j)}</b></div>`}).join('')||'<div class="k">Kosong. Ketuk roti di atas.</div>')+(C.length?`<hr><label>Pelanggan</label><select onchange="P.c=this.value"><option value="">Umum</option>${D.plg.map(p=>`<option value="${p.id}" ${P.c==p.id?'selected':''}>${e(p.n)}</option>`).join('')}</select><label>Pembayaran</label><select onchange="P.b=this.value">${['Tunai','QRIS','Transfer'].map(x=>`<option ${P.b==x?'selected':''}>${x}</option>`).join('')}</select>
+<table style="margin-top:8px"><tr><td>Subtotal</td><td class="r">${rp(k.sub)}</td></tr>${k.ds?`<tr><td>Promo: ${e(k.pn)}</td><td class="r">-${rp(k.ds)}</td></tr>`:''}<tr><td><b>Total</b></td><td class="r v">${rp(k.tot)}</td></tr></table><button class="btn" onclick="bayar()">Bayar</button>`:'')}
+function bayar(){const k=calc();if(!C.length)return;
+const it=C.map(l=>{const r=rt(l.id);r.s-=l.q;return{id:r.id,n:r.n,q:l.q,h:r.j,c:hpp(r)}});
+D.jual.push({d:TD(),it,sub:k.sub,ds:k.ds,tot:k.tot,c:sum(it,i=>i.c*i.q),b:P.b,p:P.c});
+D.keu.push({d:TD(),k:'masuk',kat:'Penjualan',v:k.tot,t:'Kasir ('+P.b+')'});
+const p=D.plg.find(x=>x.id==P.c);if(p){p.poin+=Math.floor(k.tot/10000);p.tot+=k.tot}
+C=[];save();toast('Pembayaran berhasil '+rp(k.tot));pos()}
+
+// 3 Produk
+function produk(){V.innerHTML=head('Produk')+`<div class="card">${tb(['Produk','Harga','Stok',''],D.roti.map(r=>[r.e+' '+e(r.n),rp(r.j),r.s,`<button class="q" onclick="delRoti('${r.id}')">🗑</button>`]))}</div>
+<div class="card"><h3>➕ Tambah produk manual</h3>${fld('Nama roti','a','text','','mis. Roti Cokelat')}<div class="row2"><div>${fld('Harga jual','b','number')}</div><div>${fld('Emoji','c','text','🍞')}</div></div>${fld('Stok minimum','d','number',5)}<button class="btn" onclick="addRoti()">Simpan Produk</button></div>`}
+function addRoti(){const n=$('a').value.trim(),j=+$('b').value;if(!n||!(j>0))return toast('Lengkapi nama dan harga');D.roti.push({id:uid(),n,e:$('c').value||'🍞',j,s:0,min:+$('d').value||0,r:{}});save();toast('Produk ditambah');produk()}
+function delRoti(id){if(D.roti.length<2)return;D.roti=D.roti.filter(x=>x.id!=id);save();produk()}
+
+// 4 Stok
+let ST='b';
+function stok(){const bs=ST=='b';V.innerHTML=head('Stok dan Opname')+`<div class="tabs"><button class="${bs?'on':''}" onclick="ST='b';stok()">Bahan Baku</button><button class="${bs?'':'on'}" onclick="ST='r';stok()">Roti Jadi</button></div>
+<div class="card">${bs?tb(['Bahan','Min','Stok'],D.bahan.map(b=>[e(b.n),b.min,`<span class="${b.s<=b.min?'low':''}">${+b.s.toFixed(2)} ${b.u}${b.s<=b.min?' ⚠️':''}</span>`])):tb(['Roti','Min','Stok'],D.roti.map(r=>[r.e+' '+e(r.n),r.min,`<span class="${r.s<=r.min?'low':''}">${r.s} pcs</span>`]))}</div>
+<div class="card"><h3>Penyesuaian / Opname</h3><label>Item</label><select id="a">${(bs?D.bahan:D.roti).map(x=>`<option value="${x.id}">${e(x.n)}</option>`).join('')}</select>${fld('Jumlah (+ tambah, - kurang)','b','number')}${fld('Alasan','c','text','','mis. rusak, opname')}<button class="btn" onclick="adj()">Simpan Penyesuaian</button></div>
+<div class="card"><h3>Riwayat</h3>${tb(['Item','Jml'],D.adj.slice(-6).reverse().map(a=>[e(a.n)+'<br><small>'+e(a.a)+'</small>',a.q]))}</div>`}
+function adj(){const x=(ST=='b'?bh:rt)($('a').value),q=+$('b').value;if(!q)return toast('Isi jumlah');x.s=Math.max(0,+(x.s+q).toFixed(3));D.adj.push({n:x.n,q,a:$('c').value||'-'});save();toast('Stok disesuaikan');stok()}
+
+// 5 Resep BOM
+function resep(){V.innerHTML=head('Resep / BOM (per 1 pcs)')+D.roti.map(r=>{const h=hpp(r);return `<div class="card"><h3>${r.e} ${e(r.n)}</h3><div class="k">Jual ${rp(r.j)} · HPP ${rp(h)} · Margin ${r.j?Math.round((r.j-h)/r.j*100):0}%</div>${tb(['Bahan','Jumlah',''],Object.keys(r.r).map(k=>[e(bh(k).n),r.r[k]+' '+bh(k).u,`<button class="q" onclick="delBom('${r.id}','${k}')">✕</button>`]))}
+<div class="row2"><select id="rb${r.id}">${opt(D.bahan,b=>b.n+' ('+b.u+')')}</select><input id="rq${r.id}" type="number" step="any" placeholder="jumlah"></div><button class="btn" onclick="addBom('${r.id}')">+ Tambah bahan</button></div>`}).join('')}
+function addBom(id){const q=+$('rq'+id).value;if(!(q>0))return toast('Isi jumlah');rt(id).r[$('rb'+id).value]=q;save();resep()}
+function delBom(id,k){delete rt(id).r[k];save();resep()}
+
+// 6 Produksi (work order)
+function prod(){V.innerHTML=head('Work Order Produksi')+`<div class="card"><label>Produk</label><select id="pa" onchange="need()">${opt(D.roti,r=>r.e+' '+r.n)}</select>${fld('Jumlah produksi (pcs)','pq','number',20)}<div id="pn" style="margin-top:8px"></div><button class="btn" onclick="doProd()">Mulai Produksi</button></div><div class="card"><h3>Riwayat produksi</h3>${tb(['Tanggal','Roti','Jml'],D.prod.slice(-6).reverse().map(x=>[x.d.slice(5),e(x.n),x.q]))}</div>`;$('pq').oninput=need;need()}
+function need(){const r=rt($('pa').value),q=+$('pq').value||0;$('pn').innerHTML='<div class="k">Kebutuhan bahan</div>'+tb(['Bahan','Perlu','Ada'],Object.keys(r.r).map(k=>{const b=bh(k),n=r.r[k]*q;return[e(b.n),(+n.toFixed(2))+' '+b.u,`<span class="${b.s<n?'low':''}">${+b.s.toFixed(2)} ${b.s<n?'✗':'✓'}</span>`]}))}
+function doProd(){const r=rt($('pa').value),q=+$('pq').value;if(!(q>0))return toast('Isi jumlah');
+for(const k in r.r)if(bh(k).s<r.r[k]*q)return toast('Stok '+bh(k).n+' kurang');
+for(const k in r.r)bh(k).s-=r.r[k]*q;r.s+=q;D.prod.push({d:TD(),n:r.n,q});save();toast('Produksi '+q+' '+r.n+' selesai');prod()}
+
+// 7 Pembelian PO
+let PD=[];
+function po(){V.innerHTML=head('Purchase Order')+`<div class="card"><label>Supplier</label><select id="a">${opt(D.sup,s=>s.n)}</select><label>Bahan</label><select id="b" onchange="$('d').value=bh(this.value).h">${opt(D.bahan,b=>b.n+' ('+b.u+')')}</select><div class="row2"><div>${fld('Jumlah','c','number',1)}</div><div>${fld('Harga satuan','d','number',D.bahan[0].h)}</div></div><button class="btn" onclick="poAdd()">+ Tambah item</button>
+${PD.length?tb(['Item','Subtotal'],PD.map(i=>[e(bh(i.b).n)+' ×'+i.q,rp(i.q*i.h)]))+`<button class="btn" onclick="poMake()">Buat PO (${rp(sum(PD,i=>i.q*i.h))})</button>`:''}</div>
+<div class="card"><h3>Daftar PO</h3>${tb(['PO','Total',''],D.po.slice().reverse().map(p=>[e(p.sn)+'<br><small>'+p.d+' · '+p.st+'</small>',rp(sum(p.it,i=>i.q*i.h)),p.st=='Dipesan'?`<button class="q" onclick="poIn('${p.id}')">Terima</button>`:'✓']))}</div>`}
+function poAdd(){const q=+$('c').value,h=+$('d').value;if(!(q>0&&h>0))return toast('Isi jumlah dan harga');PD.push({b:$('b').value,q,h});po()}
+function poMake(){const s=D.sup.find(x=>x.id==$('a').value);D.po.push({id:uid(),sn:s.n,d:TD(),st:'Dipesan',it:PD});PD=[];save();toast('PO dibuat');po()}
+function poIn(id){const p=D.po.find(x=>x.id==id);p.st='Diterima';p.it.forEach(i=>{const b=bh(i.b);b.s+=i.q;b.h=i.h});D.keu.push({d:TD(),k:'keluar',kat:'Bahan baku',v:sum(p.it,i=>i.q*i.h),t:'PO '+p.sn});save();toast('Barang diterima, stok bertambah');po()}
+
+// 8 Supplier, 9 Pelanggan
+function sup(){V.innerHTML=head('Supplier')+`<div class="card">${tb(['Nama','HP'],D.sup.map(s=>[e(s.n),e(s.hp)]))}</div><div class="card"><h3>➕ Tambah supplier</h3>${fld('Nama','a')}${fld('No. HP','b')}<button class="btn" onclick="addS()">Simpan</button></div>`}
+function addS(){const n=$('a').value.trim();if(!n)return toast('Isi nama');D.sup.push({id:uid(),n,hp:$('b').value});save();sup()}
+function plg(){V.innerHTML=head('Pelanggan dan Loyalty')+`<div class="card">${tb(['Member','Poin','Belanja'],D.plg.map(p=>[e(p.n)+'<br><small>'+e(p.hp)+'</small>',p.poin,rp(p.tot)]))}<div class="k" style="margin-top:6px">1 poin tiap belanja Rp10.000</div></div><div class="card"><h3>➕ Tambah pelanggan</h3>${fld('Nama','a')}${fld('No. HP / WhatsApp','b')}<button class="btn" onclick="addP()">Simpan</button></div>`}
+function addP(){const n=$('a').value.trim();if(!n)return toast('Isi nama');D.plg.push({id:uid(),n,hp:$('b').value,poin:0,tot:0});save();plg()}
+
+// 10 Keuangan
+function keu(){const m=sum(D.keu.filter(x=>x.k=='masuk'),x=>x.v),o=sum(D.keu.filter(x=>x.k=='keluar'),x=>x.v);
+V.innerHTML=head('Keuangan')+`<div class="sum"><div class="card"><div class="k">Kas masuk</div><div class="v">${rp(m)}</div></div><div class="card"><div class="k">Kas keluar</div><div class="v">${rp(o)}</div></div></div><div class="card"><div class="k">Saldo</div><div class="v">${rp(m-o)}</div></div>
+<div class="card"><h3>Catat transaksi</h3><label>Jenis</label><select id="a"><option value="keluar">Pengeluaran</option><option value="masuk">Pemasukan</option></select><label>Kategori</label><select id="b">${['Gas','Listrik','Gaji','Sewa','Transport','Bahan baku','Lainnya'].map(x=>`<option>${x}</option>`).join('')}</select>${fld('Jumlah','c','number')}${fld('Keterangan','d')}<button class="btn" onclick="addK()">Simpan</button></div>
+<div class="card"><h3>Riwayat</h3>${tb(['Transaksi','Jumlah'],D.keu.slice(-10).reverse().map(x=>[e(x.kat)+'<br><small>'+x.d.slice(5)+' '+e(x.t||'')+'</small>',`<span style="color:${x.k=='masuk'?'#1d9b5a':'#d63a3a'}">${x.k=='masuk'?'+':'-'}${rp(x.v)}</span>`]))}</div>`}
+function addK(){const v=+$('c').value;if(!(v>0))return toast('Isi jumlah');D.keu.push({d:TD(),k:$('a').value,kat:$('b').value,v,t:$('d').value});save();keu()}
+
+// 11 Promo
+function promo(){V.innerHTML=head('Promo dan Diskon')+`<div class="card">${tb(['Promo','Aktif',''],D.promo.map((p,i)=>[e(p.n)+'<br><small>'+(p.t=='%'?p.v+'%':rp(p.v))+' · min '+rp(p.min)+'</small>',`<button class="q" onclick="tgl(${i})">${p.on?'ON':'OFF'}</button>`,`<button class="q" onclick="delPr(${i})">🗑</button>`]))}</div>
+<div class="card"><h3>➕ Tambah promo</h3>${fld('Nama promo','a')}<div class="row2"><div><label>Tipe</label><select id="b"><option value="%">Persen</option><option value="rp">Nominal</option></select></div><div>${fld('Nilai','c','number')}</div></div>${fld('Minimum belanja','d','number',0)}<button class="btn" onclick="addPr()">Simpan Promo</button></div>`}
+function addPr(){const n=$('a').value.trim(),v=+$('c').value;if(!n||!(v>0))return toast('Lengkapi data');D.promo.push({n,t:$('b').value,v,min:+$('d').value||0,on:1});save();promo()}
+const tgl=i=>{D.promo[i].on^=1;save();promo()},delPr=i=>{D.promo.splice(i,1);save();promo()};
+
+// 12 Laporan
+function lap(){const om=sum(D.jual,x=>x.tot),ds=sum(D.jual,x=>x.ds),hp=sum(D.jual,x=>x.c),op=sum(D.keu.filter(x=>x.k=='keluar'&&x.kat!='Bahan baku'),x=>x.v),bl=sum(D.keu.filter(x=>x.kat=='Bahan baku'),x=>x.v);
+const per={};D.jual.forEach(x=>x.it.forEach(i=>{per[i.n]=per[i.n]||[0,0];per[i.n][0]+=i.q;per[i.n][1]+=i.q*i.h}));
+V.innerHTML=head('Laporan')+`<div class="card"><h3>Laba rugi</h3>${tb(['Pos','Nilai'],[['Omzet penjualan',rp(om)],['Diskon promo (sudah dipotong)',rp(ds)],['HPP bahan terjual','-'+rp(hp)],['Laba kotor','<b>'+rp(om-hp)+'</b>'],['Biaya operasional','-'+rp(op)],['Laba bersih','<b>'+rp(om-hp-op)+'</b>'],['Pembelian bahan (info)',rp(bl)]])}</div>
+<div class="card"><h3>Penjualan per produk</h3>${tb(['Produk','Terjual','Omzet'],Object.entries(per).map(a=>[e(a[0]),a[1][0],rp(a[1][1])]).map(r=>[r[0],r[1]+' pcs',r[2]]))}</div>
+<div class="card"><h3>Laporan stok</h3>${tb(['Bahan','Stok'],D.bahan.map(b=>[e(b.n),+b.s.toFixed(2)+' '+b.u]))}</div>
+<button class="btn" onclick="rst(this)">Reset Data</button>`}
+function rst(b){if(b.dataset.s){try{localStorage.removeItem('sekarsari3')}catch(x){}location.reload()}else{b.dataset.s=1;b.textContent='Tekan lagi untuk hapus semua data'}}
+// ===== Update v3: menu dan nama mengikuti RotiPOS =====
+const mut=(n,q,a)=>D.adj.push({n,q,a,d:TD()});
+const inv=(j,i)=>j.inv||('INV-'+j.d.replace(/-/g,'')+'-'+String(i+1).padStart(3,'0'));
+const katOpt=t=>D.kat.filter(k=>k.t==t).map(k=>`<option>${e(k.n)}</option>`).join('');
+const lvl=t=>t>=500000?'Gold':t>=200000?'Silver':'Regular';
+function home(){document.querySelector('header h1').textContent='🥖 '+D.set.nama.toUpperCase();document.querySelector('header p').textContent=D.set.tag;
+const t=TD(),jt=D.jual.filter(x=>x.d==t),low=D.bahan.filter(b=>b.s<=b.min).length+D.roti.filter(r=>r.s<=r.min).length;
+V.innerHTML=`<div class="sum"><div class="card"><div class="k">Penjualan hari ini</div><div class="v">${rp(sum(jt,x=>x.tot))}</div></div><div class="card"><div class="k">Stok menipis</div><div class="v ${low?'low':''}">${low} item</div></div></div><div class="grid">${MENU.map(m=>`<button class="tile" style="background:var(${m[3]})" onclick="go('${m[0]}')"><span class="ic">${m[1]}</span>${m[2]}</button>`).join('')}</div>`}
+
+// Kasir / POS
+function pos(){V.innerHTML=head('Kasir / POS')+`<input id="sq" placeholder="🔍 Cari produk, SKU, atau barcode..." value="${e(P.q)}" oninput="P.q=this.value;pg()"><div class="pg" id="pg"></div><div class="card" id="cart"></div>`;pg();cr()}
+function calc(){const sub=sum(C,l=>l.q*rt(l.id).j);let ds=0,pn='';D.promo.filter(p=>p.on&&sub>=p.min).forEach(p=>{const v=p.t=='%'?sub*p.v/100:p.v;if(v>ds){ds=v;pn=p.n}});ds=Math.min(ds,sub);const tx=D.set.tax?Math.round((sub-ds)*D.set.rate/100):0;return{sub,ds,pn,tx,tot:sub-ds+tx}}
+function cr(){const k=calc();$('cart').innerHTML='<h3>🛒 Keranjang</h3>'+(C.map(l=>{const r=rt(l.id);return `<div class="ci"><span>${r.e} ${e(r.n)}<br><small>${rp(r.j)}</small></span><span><button class="q" onclick="qty('${l.id}',-1)">−</button> ${l.q} <button class="q" onclick="qty('${l.id}',1)">+</button></span><b>${rp(l.q*r.j)}</b></div>`}).join('')||'<div class="k">Keranjang kosong. Klik produk untuk menambahkan.</div>')+(C.length?`<hr><label>Pelanggan (opsional)</label><select onchange="P.c=this.value"><option value="">Pelanggan Umum</option>${D.plg.map(p=>`<option value="${p.id}" ${P.c==p.id?'selected':''}>${e(p.n)}</option>`).join('')}</select><label>Pembayaran</label><select onchange="P.b=this.value">${['Tunai','QRIS','Transfer'].map(x=>`<option ${P.b==x?'selected':''}>${x}</option>`).join('')}</select>
+<table style="margin-top:8px"><tr><td>Subtotal</td><td class="r">${rp(k.sub)}</td></tr>${k.ds?`<tr><td>Promo: ${e(k.pn)}</td><td class="r">-${rp(k.ds)}</td></tr>`:''}${k.tx?`<tr><td>Pajak ${D.set.rate}%</td><td class="r">${rp(k.tx)}</td></tr>`:''}<tr><td><b>Total</b></td><td class="r v">${rp(k.tot)}</td></tr></table><button class="btn" onclick="bayar()">BAYAR</button><button class="btn" style="background:#8a8a8a;color:#fff" onclick="C=[];cr()">🗑 Kosongkan</button>`:'')}
+function bayar(){const k=calc();if(!C.length)return;
+const it=C.map(l=>{const r=rt(l.id);r.s-=l.q;mut(r.n,-l.q,'Penjualan kasir');return{id:r.id,n:r.n,q:l.q,h:r.j,c:hpp(r)}});
+const j={d:TD(),it,sub:k.sub,ds:k.ds,tx:k.tx,tot:k.tot,c:sum(it,i=>i.c*i.q),b:P.b,p:P.c};j.inv='INV-'+j.d.replace(/-/g,'')+'-'+String(D.jual.length+1).padStart(3,'0');D.jual.push(j);
+D.keu.push({d:TD(),k:'masuk',kat:'Penjualan',v:k.tot,t:j.inv});
+const p=D.plg.find(x=>x.id==P.c);if(p){p.poin+=Math.floor(k.tot/(D.set.lp||10000));p.tot+=k.tot}
+C=[];save();struk(j)}
+function struk(j){V.innerHTML=head('Struk Penjualan')+`<div class="card"><h3>${e(D.set.nama)}</h3><div class="k">${e(D.set.alamat)} ${e(D.set.hp)}</div><div class="k">${j.inv||''} · ${j.d} · ${j.b}</div><hr>${tb(['Item','Subtotal'],j.it.map(i=>[e(i.n)+' ×'+i.q,rp(i.q*i.h)]))}<hr><table>${j.ds?`<tr><td>Diskon</td><td class="r">-${rp(j.ds)}</td></tr>`:''}${j.tx?`<tr><td>Pajak</td><td class="r">${rp(j.tx)}</td></tr>`:''}<tr><td><b>Total</b></td><td class="r v">${rp(j.tot)}</td></tr></table><div class="k" style="margin-top:8px;white-space:pre-line;text-align:center">${e(D.set.foot)}</div></div><button class="btn" onclick="pos()">Transaksi Baru</button>`}
+
+// Riwayat Penjualan
+function riwayat(){V.innerHTML=head('Riwayat Penjualan')+`<div class="card">${tb(['Invoice','Total',''],D.jual.map((j,i)=>[inv(j,i)+'<br><small>'+j.d+' · '+(D.plg.find(p=>p.id==j.p)||{n:'Pelanggan Umum'}).n+' · '+j.b+'</small>',rp(j.tot),`<button class="q" onclick="struk(D.jual[${i}])">👁</button>`]).reverse())}</div>`}
+
+// Pelanggan
+function plg(){V.innerHTML=head('Pelanggan')+`<div class="card"><h3>Daftar Pelanggan</h3>${tb(['Member','Poin',''],D.plg.map((p,i)=>[`<b>${e(p.n)}</b><br><small>MEMBER-${String(i+1).padStart(3,'0')} · ${lvl(p.tot)}</small>`,p.poin+' poin',`<button class="q" onclick="pdet('${p.id}')">👁</button>`]))}<div class="k" style="margin-top:6px">1 poin tiap belanja ${rp(D.set.lp)}</div></div><div class="card"><h3>➕ Tambah Pelanggan</h3>${fld('Nama Pelanggan *','a')}<div class="row2"><div>${fld('No. HP / WhatsApp','b')}</div><div>${fld('Email','c')}</div></div>${fld('Alamat','d')}${fld('Catatan','f')}<button class="btn" onclick="addP()">Simpan</button></div>`}
+function addP(){const n=$('a').value.trim();if(!n)return toast('Isi nama pelanggan');D.plg.push({id:uid(),n,hp:$('b').value,em:$('c').value,al:$('d').value,ct:$('f').value,poin:0,tot:0});save();plg()}
+function pdet(id){const p=D.plg.find(x=>x.id==id);V.innerHTML=head(e(p.n))+`<div class="card">${tb(['Data',''],[['Level',lvl(p.tot)],['No. HP',e(p.hp||'-')],['Email',e(p.em||'-')],['Alamat',e(p.al||'-')],['Poin',p.poin+' poin'],['Total Belanja',rp(p.tot)]])}</div><div class="card"><h3>Riwayat Pembelian</h3>${tb(['Invoice','Total'],D.jual.map((j,i)=>[inv(j,i)+'<br><small>'+j.d+'</small>',rp(j.tot)]).filter((r,i)=>D.jual[i].p==id))}</div><button class="btn" onclick="plg()">Kembali</button>`}
+
+// Produk
+let PT='r';
+function produk(){const rr=PT=='r';V.innerHTML=head('Produk')+`<div class="tabs"><button class="${rr?'on':''}" onclick="PT='r';produk()">Produk Jadi</button><button class="${rr?'':'on'}" onclick="PT='b';produk()">Bahan Baku</button></div><div class="card">`+(rr?tb(['Produk','Jual','Stok',''],D.roti.map(r=>[`<b>${r.e} ${e(r.n)}</b><br><small>${e(r.sku||'-')} · ${e(r.k)} · beli ${rp(hpp(r))}</small>`,rp(r.j),r.s,`<button class="q" onclick="delRoti('${r.id}')">🗑</button>`])):tb(['Bahan','Harga Beli','Stok',''],D.bahan.map(b=>[`<b>${e(b.n)}</b><br><small>${e(b.k)} · min ${b.min}</small>`,rp(b.h)+'/'+b.u,+b.s.toFixed(2),`<button class="q" onclick="delBhn('${b.id}')">🗑</button>`])))+`</div><div class="card"><h3>➕ Tambah ${rr?'Produk':'Bahan Baku'}</h3>`+(rr?`${fld('Nama Produk *','a')}<div class="row2"><div><label>Kategori</label><select id="b">${katOpt('Produk')}</select></div><div>${fld('SKU','c')}</div></div><div class="row2"><div>${fld('Harga Jual *','d','number')}</div><div>${fld('Emoji','f','text','🍞')}</div></div>${fld('Stok Minimum Alert','g','number',5)}<button class="btn" onclick="addRoti()">Simpan Produk</button>`:`${fld('Nama Bahan *','a')}<div class="row2"><div><label>Kategori</label><select id="b">${katOpt('Bahan Baku')}</select></div><div>${fld('Satuan','c','text','kg')}</div></div><div class="row2"><div>${fld('Harga Beli *','d','number')}</div><div>${fld('Stok Minimum Alert','g','number',1)}</div></div><button class="btn" onclick="addBhn()">Simpan Bahan</button>`)+'</div>'}
+function addRoti(){const n=$('a').value.trim(),j=+$('d').value;if(!n||!(j>0))return toast('Lengkapi nama dan harga jual');D.roti.push({id:uid(),n,e:$('f').value||'🍞',j,s:0,min:+$('g').value||0,k:$('b').value,sku:$('c').value||'RT-'+String(D.roti.length+1).padStart(3,'0'),r:{}});save();toast('Produk ditambah');produk()}
+function addBhn(){const n=$('a').value.trim(),h=+$('d').value;if(!n||!(h>0))return toast('Lengkapi nama dan harga beli');D.bahan.push({id:uid(),n,u:$('c').value||'kg',h,s:0,min:+$('g').value||0,k:$('b').value});save();toast('Bahan ditambah');produk()}
+function delBhn(id){if(D.roti.some(r=>r.r[id]))return toast('Bahan dipakai di resep');D.bahan=D.bahan.filter(x=>x.id!=id);save();produk()}
+
+// Kategori
+function kategori(){V.innerHTML=head('Kategori')+`<div class="card"><h3>Daftar Kategori</h3>${tb(['Nama','Tipe',''],D.kat.map((k,i)=>[`<b>${e(k.n)}</b>`+(k.d?'<br><small>'+e(k.d)+'</small>':''),k.t,`<button class="q" onclick="delKat(${i})">🗑</button>`]))}</div><div class="card"><h3>➕ Tambah Kategori</h3>${fld('Nama Kategori *','a')}<label>Tipe</label><select id="b"><option>Produk</option><option>Bahan Baku</option></select>${fld('Deskripsi','c')}<button class="btn" onclick="addKat()">Simpan</button></div>`}
+function addKat(){const n=$('a').value.trim();if(!n)return toast('Isi nama kategori');D.kat.push({n,t:$('b').value,d:$('c').value});save();kategori()}
+function delKat(i){D.kat.splice(i,1);save();kategori()}
+
+// Stok Inventory
+let SM='now';
+function stok(){const all=[...D.roti.map(r=>({t:'Produk',id:'r:'+r.id,n:r.n,k:r.k,s:r.s,m:r.min,u:'pcs'})),...D.bahan.map(b=>({t:'Bahan',id:'b:'+b.id,n:b.n,k:b.k,s:+b.s.toFixed(2),m:b.min,u:b.u}))];
+const bt=(m,l)=>`<button class="${SM==m?'on':''}" onclick="SM='${m}';stok()">${l}</button>`;
+const sel=`<label>Produk / Bahan *</label><select id="a">${all.map(x=>`<option value="${x.id}">${e(x.n)} (stok ${x.s} ${x.u})</option>`).join('')}</select>`;
+let body;
+if(SM=='now')body=tb(['Item','Stok','Status'],all.map(x=>[`<b>${e(x.n)}</b><br><small>${x.t} · ${e(x.k)}</small>`,x.s+' '+x.u,x.s<=x.m?'<span class="low">Menipis</span>':'<span style="color:#1d9b5a;font-weight:800">Aman</span>']));
+else if(SM=='mut')body=tb(['Item','Jumlah'],D.adj.slice(-15).reverse().map(a=>[e(a.n)+'<br><small>'+(a.d||'')+' · '+e(a.a)+'</small>',(a.q>0?'+':'')+(+(+a.q).toFixed(2))]));
+else if(SM=='adj')body=sel+`<label>Tipe Penyesuaian</label><select id="b"><option value="1">➕ Tambah Stok</option><option value="-1">➖ Kurangi Stok</option></select>${fld('Jumlah *','c','number')}${fld('Keterangan','d','text','','Alasan penyesuaian...')}<button class="btn" onclick="doAdj()">Simpan Penyesuaian</button>`;
+else body=sel+fld('Stok fisik hasil hitung *','c','number')+fld('Keterangan','d','text','','mis. opname akhir bulan')+`<button class="btn" onclick="doOpn()">Simpan Stock Opname</button>`;
+V.innerHTML=head('Stok Inventory')+`<div class="tabs">${bt('now','Stok Saat Ini')}${bt('mut','Mutasi')}${bt('adj','Penyesuaian')}${bt('opn','Opname')}</div><div class="card">${body}</div>`}
+function itm(){const v=$('a').value.split(':');return(v[0]=='b'?bh:rt)(v[1])}
+function doAdj(){const x=itm(),q=+$('c').value*(+$('b').value);if(!q)return toast('Isi jumlah');x.s=Math.max(0,+(x.s+q).toFixed(3));mut(x.n,q,$('d').value||'Penyesuaian');save();toast('Stok disesuaikan');stok()}
+function doOpn(){const x=itm(),f=$('c').value;if(f==='')return toast('Isi stok fisik');const q=+f-x.s;x.s=+f;mut(x.n,+q.toFixed(3),'Opname: '+($('d').value||'-'));save();toast('Selisih opname '+(+q.toFixed(2)));stok()}
+
+// Work Order, Purchase Order (log mutasi)
+function doProd(){const r=rt($('pa').value),q=+$('pq').value;if(!(q>0))return toast('Isi jumlah');
+for(const k in r.r)if(bh(k).s<r.r[k]*q)return toast('Stok '+bh(k).n+' kurang');
+for(const k in r.r){bh(k).s-=r.r[k]*q;mut(bh(k).n,-r.r[k]*q,'Work order '+r.n)}r.s+=q;mut(r.n,q,'Hasil produksi');D.prod.push({d:TD(),n:r.n,q});save();toast('Work order '+q+' '+r.n+' selesai');prod()}
+function poIn(id){const p=D.po.find(x=>x.id==id);p.st='Diterima';p.it.forEach(i=>{const b=bh(i.b);b.s+=i.q;b.h=i.h;mut(b.n,i.q,'Terima PO '+p.sn)});D.keu.push({d:TD(),k:'keluar',kat:'Bahan baku',v:sum(p.it,i=>i.q*i.h),t:'PO '+p.sn});save();toast('Barang diterima, stok bertambah');po()}
+
+// Supplier
+function sup(){V.innerHTML=head('Supplier')+`<div class="card"><h3>Daftar Supplier</h3>${tb(['Nama Supplier','No. HP'],D.sup.map(s=>[`<b>${e(s.n)}</b><br><small>${e(s.em||'')} ${e(s.cp?'· CP '+s.cp:'')}</small>`,e(s.hp||'-')]))}</div><div class="card"><h3>➕ Tambah Supplier</h3>${fld('Nama Supplier *','a')}<div class="row2"><div>${fld('No. HP','b')}</div><div>${fld('Email','c')}</div></div>${fld('Contact Person','d','text','','Nama narahubung')}${fld('Alamat','f')}${fld('Catatan','g')}<button class="btn" onclick="addS()">Simpan</button></div>`}
+function addS(){const n=$('a').value.trim();if(!n)return toast('Isi nama supplier');D.sup.push({id:uid(),n,hp:$('b').value,em:$('c').value,cp:$('d').value,al:$('f').value});save();sup()}
+
+// Keuangan
+function keu(){const m=sum(D.keu.filter(x=>x.k=='masuk'),x=>x.v),o=sum(D.keu.filter(x=>x.k=='keluar'),x=>x.v);
+V.innerHTML=head('Keuangan')+`<div class="sum"><div class="card"><div class="k">Pemasukan</div><div class="v" style="color:#1d9b5a">${rp(m)}</div></div><div class="card"><div class="k">Pengeluaran</div><div class="v" style="color:#d63a3a">${rp(o)}</div></div></div><div class="card"><div class="k">Saldo kas</div><div class="v">${rp(m-o)}</div></div>
+<div class="card"><h3>Tambah Transaksi Keuangan</h3><label>Tipe Transaksi *</label><select id="a"><option value="masuk">↑ Pemasukan</option><option value="keluar">↓ Pengeluaran</option></select>${fld('Kategori','b','text','','Contoh: operasional, gaji, listrik...')}${fld('Jumlah (Rp) *','c','number')}${fld('Keterangan','d','text','','Detail transaksi...')}<button class="btn" onclick="addK()">Simpan</button></div>
+<div class="card"><h3>Riwayat</h3>${tb(['Transaksi','Jumlah'],D.keu.slice(-10).reverse().map(x=>[e(x.kat||'-')+'<br><small>'+x.d.slice(5)+' '+e(x.t||'')+'</small>',`<span style="color:${x.k=='masuk'?'#1d9b5a':'#d63a3a'}">${x.k=='masuk'?'+':'-'}${rp(x.v)}</span>`]))}</div>`}
+function addK(){const v=+$('c').value;if(!(v>0))return toast('Isi jumlah');D.keu.push({d:TD(),k:$('a').value,kat:$('b').value||'Lainnya',v,t:$('d').value});save();keu()}
+
+// Lap. Penjualan, Lap. Stok
+let LP='all';
+function lapjual(){const t=TD(),inP=d=>LP=='all'||(LP=='day'&&d==t)||(LP=='week'&&d>=DAY(6))||(LP=='mon'&&d.slice(0,7)==t.slice(0,7));
+const J=D.jual.filter(x=>inP(x.d)),om=sum(J,x=>x.tot),hp=sum(J,x=>x.c),op=sum(D.keu.filter(x=>x.k=='keluar'&&x.kat!='Bahan baku'&&inP(x.d)),x=>x.v);
+const per={},by={};J.forEach(x=>{by[x.b]=(by[x.b]||0)+x.tot;x.it.forEach(i=>{per[i.n]=per[i.n]||[0,0];per[i.n][0]+=i.q;per[i.n][1]+=i.q*i.h})});
+V.innerHTML=head('Lap. Penjualan')+`<div class="card"><label>Periode</label><select onchange="LP=this.value;lapjual()">${[['all','Semua'],['day','Hari ini'],['week','7 hari'],['mon','Bulan ini']].map(a=>`<option value="${a[0]}" ${LP==a[0]?'selected':''}>${a[1]}</option>`).join('')}</select></div>
+<div class="card"><h3>Laba rugi</h3>${tb(['Pos','Nilai'],[['Transaksi',J.length],['Omzet',rp(om)],['HPP bahan','-'+rp(hp)],['Laba kotor','<b>'+rp(om-hp)+'</b>'],['Biaya operasional','-'+rp(op)],['Laba bersih','<b>'+rp(om-hp-op)+'</b>']])}</div>
+<div class="card"><h3>Per produk</h3>${tb(['Produk','Terjual','Omzet'],Object.entries(per).map(a=>[e(a[0]),a[1][0]+' pcs',rp(a[1][1])]))}</div><div class="card"><h3>Per metode bayar</h3>${tb(['Metode','Total'],Object.entries(by).map(a=>[a[0],rp(a[1])]))}</div>`}
+let LT='all';
+function lapstok(){let all=[...D.roti.map(r=>({t:'Produk',n:r.n,k:r.k,s:r.s,m:r.min,u:'pcs'})),...D.bahan.map(b=>({t:'Bahan',n:b.n,k:b.k,s:+b.s.toFixed(2),m:b.min,u:b.u}))];const nl=all.filter(x=>x.s<=x.m).length;if(LT!='all')all=all.filter(x=>x.t==LT);
+V.innerHTML=head('Lap. Stok')+`<div class="card"><label>Tipe</label><select onchange="LT=this.value;lapstok()">${[['all','Semua'],['Produk','Produk Jadi'],['Bahan','Bahan Baku']].map(a=>`<option value="${a[0]}" ${LT==a[0]?'selected':''}>${a[1]}</option>`).join('')}</select></div>${nl?`<div class="warn">⚠️ <b>${nl} item</b> stok menipis (di bawah minimum)</div>`:''}<div class="card"><h3>Laporan Stok</h3>${tb(['Item','Stok','Min','Status'],all.map(x=>[`<b>${e(x.n)}</b><br><small>${x.t} · ${e(x.k)}</small>`,x.s+' '+x.u,x.m,x.s<=x.m?'<span class="low">Menipis</span>':'<span style="color:#1d9b5a;font-weight:800">Aman</span>']))}</div>`}
+
+// Pengaturan
+function setting(){const s=D.set;V.innerHTML=head('Pengaturan')+`<div class="card"><h3>⚙️ General</h3>${fld('Nama Toko','a','text',s.nama)}${fld('Tagline','b','text',s.tag)}${fld('Alamat','c','text',s.alamat)}${fld('Phone','d','text',s.hp)}${fld('Owner Name','f','text',s.owner)}</div>
+<div class="card"><h3>⚙️ Loyalty</h3>${fld('Loyalty Point Rate (Rp per 1 poin)','g','number',s.lp)}</div><div class="card"><h3>⚙️ Receipt</h3><label>Receipt Footer</label><input id="h" value="${e(s.foot.replace(/\n/g,' / '))}"></div>
+<div class="card"><h3>⚙️ Tax</h3><label>Tax Enabled</label><select id="i"><option value="0">Tidak</option><option value="1" ${s.tax?'selected':''}>Ya</option></select>${fld('Tax Rate (%)','j','number',s.rate)}</div>
+<button class="btn" style="background:#28a745;color:#fff" onclick="saveSet()">💾 Simpan Semua Pengaturan</button><button class="btn" style="background:#8a8a8a;color:#fff" onclick="rst(this)">Reset Data</button>`}
+function saveSet(){D.set={nama:$('a').value||'Sekarsari Bakery',tag:$('b').value,alamat:$('c').value,hp:$('d').value,owner:$('f').value,lp:+$('g').value||10000,foot:$('h').value.replace(/ \/ /g,'\n'),tax:+$('i').value,rate:+$('j').value||0};save();toast('Pengaturan tersimpan');home()}
+function rst(b){if(b.dataset.s){try{localStorage.removeItem('sekarsari3')}catch(x){}location.reload()}else{b.dataset.s=1;b.textContent='Tekan lagi untuk hapus semua data'}}
+</script></body></html>
